@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The English Trail — Grade 3–4 Curriculum Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAF5EC;
+    --paper: #FFFDF8;
+    --ink: #30403B;
+    --ink-soft: #6C7A73;
+    --line: #E3DACB;
+    --part1: #E2724A;
+    --part1-soft: #FBE3D8;
+    --part2: #2E7E91;
+    --part2-soft: #DCEEF1;
+    --yellow: #EFB84B;
+    --yellow-soft: #FBEDD0;
+    --shadow: 0 6px 18px -8px rgba(48,64,59,0.25);
+    --radius: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(48,64,59,0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    line-height: 1.55;
+    padding-bottom: 60px;
+  }
+
+  h1, h2, h3, .display{
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 24px;
+    text-align: center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--part2);
+    background: var(--part2-soft);
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin-bottom: 18px;
+  }
+  header h1{
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  header h1 span{ color: var(--part1); }
+  header p.lead{
+    max-width: 620px;
+    margin: 14px auto 0;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  /* ---------- PROGRESS ---------- */
+  .progress-wrap{
+    max-width: 980px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+  }
+  .progress-card{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 22px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap: wrap;
+  }
+  .progress-card .stat{
+    font-family:'Baloo 2', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--part1);
+    white-space:nowrap;
+  }
+  .progress-card .stat small{
+    display:block;
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    font-size: 0.7rem;
+    font-weight:400;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color: var(--ink-soft);
+  }
+  .progress-track{
+    flex: 1 1 200px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow:hidden;
+    position:relative;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background: linear-gradient(90deg, var(--part1), var(--yellow), var(--part2));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+  .reset-btn{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:0.85rem;
+    color: var(--ink-soft);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor:pointer;
+    transition: all 0.15s ease;
+  }
+  .reset-btn:hover{ border-color: var(--part1); color: var(--part1); }
+  .reset-btn:focus-visible, button:focus-visible, input:focus-visible, .stone:focus-visible{
+    outline: 3px solid var(--part2);
+    outline-offset: 2px;
+  }
+
+  /* ---------- TRAIL ---------- */
+  .trail-section{
+    max-width: 1080px;
+    margin: 34px auto 0;
+    padding: 0 0 0 24px;
+  }
+  .trail-section h2{
+    font-size: 1.1rem;
+    padding-left: 24px;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+  }
+  .trail-scroll{
+    overflow-x: auto;
+    padding: 14px 24px 22px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .trail{
+    display:flex;
+    align-items:center;
+    gap: 0;
+    min-width: max-content;
+    padding-right: 24px;
+  }
+  .trail-connector{
+    width: 28px;
+    height: 4px;
+    background: var(--line);
+    flex-shrink:0;
+    border-radius: 2px;
+  }
+  .trail-connector.filled{ background: var(--yellow); }
+  .stone{
+    flex-shrink:0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    cursor:pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    position:relative;
+    font-size: 1.4rem;
+  }
+  .stone:hover{ transform: translateY(-3px); }
+  .stone .num{
+    position:absolute;
+    top:-8px;
+    right:-6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'Baloo 2', sans-serif;
+    font-size: 0.62rem;
+    font-weight:700;
+    border-radius: 999px;
+    padding: 2px 6px;
+    line-height:1.2;
+  }
+  .stone.part1{ border-color: var(--part1); }
+  .stone.part2{ border-color: var(--part2); }
+  .stone.done{ background: var(--yellow); border-color: var(--yellow); }
+  .stone.done .num{ background: var(--part1); }
+  .stone.dimmed{ opacity: 0.28; }
+
+  /* ---------- FILTERS ---------- */
+  .filter-bar{
+    max-width: 980px;
+    margin: 8px auto 0;
+    padding: 0 24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap: 10px;
+    align-items:center;
+  }
+  .filter-bar span.label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:0.85rem;
+    color: var(--ink-soft);
+    margin-right: 4px;
+  }
+  .chip{
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    font-size: 0.85rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor:pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover{ border-color: var(--part2); }
+  .chip.active{
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* ---------- PARTS / CARDS ---------- */
+  .part-section{
+    max-width: 980px;
+    margin: 44px auto 0;
+    padding: 0 24px;
+  }
+  .part-header{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom: 18px;
+    border-bottom: 3px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .part-header .tag{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    white-space:nowrap;
+  }
+  .part-header.p1 .tag{ background: var(--part1-soft); color: var(--part1); }
+  .part-header.p2 .tag{ background: var(--part2-soft); color: var(--part2); }
+  .part-header h2{ font-size: 1.5rem; }
+  .part-header p{
+    margin:0 0 0 auto;
+    color: var(--ink-soft);
+    font-size:0.9rem;
+    text-align:right;
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .card{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+    transition: box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  .card.hidden{ display:none; }
+  .card.done{ border-color: var(--yellow); }
+  .card-top{
+    display:flex;
+    align-items:flex-start;
+    gap: 12px;
+    padding: 18px 18px 12px;
+  }
+  .card-icon{
+    font-size: 1.9rem;
+    flex-shrink:0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .part1-bg{ background: var(--part1-soft); }
+  .part2-bg{ background: var(--part2-soft); }
+  .card-title-wrap{ flex:1; }
+  .card-lesson{
+    font-size: 0.72rem;
+    font-weight:700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-family:'Baloo 2', sans-serif;
+  }
+  .card-title{
+    font-size: 1.18rem;
+    margin-top:2px;
+  }
+  .card-skills{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-top:8px;
+  }
+  .skill-pill{
+    font-size: 0.68rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    border-radius: 999px;
+    padding: 3px 9px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+
+  .card-body{
+    padding: 0 18px 18px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+  }
+  .field-label{
+    font-family:'Baloo 2', sans-serif;
+    font-size: 0.7rem;
+    font-weight:700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+  .field-value{ font-size: 0.95rem; }
+  .grammar-box{
+    background: var(--bg);
+    border-left: 4px solid var(--part2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+  }
+  .part1-section .grammar-box{ border-left-color: var(--part1); }
+
+  .toggle-tip{
+    align-self:flex-start;
+    background: none;
+    border: none;
+    color: var(--part2);
+    font-family:'Baloo 2', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor:pointer;
+    padding: 2px 0;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .part1-section .toggle-tip{ color: var(--part1); }
+  .toggle-tip .arrow{ transition: transform 0.2s ease; display:inline-block; }
+  .toggle-tip.open .arrow{ transform: rotate(90deg); }
+
+  .tip-box{
+    display:none;
+    background: var(--yellow-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .tip-box.show{ display:block; }
+  .tip-box strong{ font-family:'Baloo 2', sans-serif; }
+
+  .card-footer{
+    border-top: 1px solid var(--line);
+    padding: 12px 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: var(--bg);
+  }
+  .card-footer label{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size: 0.88rem;
+    cursor:pointer;
+    color: var(--ink-soft);
+  }
+  .card-footer input[type="checkbox"]{
+    width: 18px;
+    height: 18px;
+    accent-color: var(--part1);
+    cursor:pointer;
+  }
+  .card.done .card-footer label{ color: var(--ink); }
+  .card.done .card-footer label::after{
+    content: "Taught \1F389";
+  }
+  .card-footer label::after{
+    content: "Mark this lesson as taught";
+  }
+  .card.done .card-footer label .checkbox-text-default{ display:none; }
+  .card-footer label .checkbox-text-done{ display:none; }
+  .card.done .card-footer label .checkbox-text-done{ display:inline; }
+  .card.done .card-footer label .checkbox-text-default{ display:none; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    max-width: 980px;
+    margin: 50px auto 0;
+    padding: 24px 24px 0;
+    text-align:center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+  footer p{ margin: 14px 0; }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{ background: white; }
+    .trail-section, .filter-bar, .progress-wrap, .reset-btn, .toggle-tip, .card-footer{ display:none !important; }
+    .tip-box{ display:block !important; }
+    .card{ box-shadow:none; border: 1px solid #ccc; break-inside: avoid; }
+  }
+
+  @media (max-width: 600px){
+    .part-header{ flex-wrap:wrap; }
+    .part-header p{ text-align:left; margin-left:0; width:100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="eyebrow">🐾 30-lesson course map</span>
+  <h1>The English <span>Trail</span></h1>
+  <p class="lead">A two-part journey through Grade 3 foundations and Grade 4 complexity — from "What day is it?" to "I can swim!" Tap a stepping stone to jump to a lesson, check off lessons as you teach them, and filter by skill to plan your week.</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-card">
+    <div class="stat" id="progress-stat">0<small>of 16 blocks taught</small></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <button class="reset-btn" id="reset-btn">Reset progress</button>
+  </div>
+</div>
+
+<div class="trail-section">
+  <h2>Your trail — click a stone to jump to a lesson</h2>
+  <div class="trail-scroll">
+    <div class="trail" id="trail"></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="label">Filter by skill:</span>
+  <button class="chip active" data-skill="All">All</button>
+  <button class="chip" data-skill="Speaking">Speaking</button>
+  <button class="chip" data-skill="Listening">Listening</button>
+  <button class="chip" data-skill="Reading">Reading</button>
+  <button class="chip" data-skill="Writing">Writing</button>
+  <button class="chip" data-skill="Grammar">Grammar</button>
+</div>
+
+<section class="part-section" id="part1-section">
+  <div class="part-header p1">
+    <span class="tag">Part 1</span>
+    <h2>Strengthening Foundation</h2>
+    <p>Grade 3 focus · Lessons 1–15</p>
+  </div>
+  <div class="cards part1-section" id="part1-cards"></div>
+</section>
+
+<section class="part-section" id="part2-section">
+  <div class="part-header p2">
+    <span class="tag">Part 2</span>
+    <h2>Building Complexity</h2>
+    <p>Grade 4 focus · Lessons 16–30</p>
+  </div>
+  <div class="cards part2-section" id="part2-cards"></div>
+</section>
+
+<footer>
+  <p>Checkmarks and trail progress are saved in this browser only, using local storage — open this file on the same computer to pick up where you left off. "Reset progress" clears every checkmark.</p>
+  <p>Designed as a printable, click-through companion to your weekly planning binder.</p>
+</footer>
+
+<script>
+const LESSONS = [
+  {
+    id: 1, range: "1–2", part: 1, icon: "👋",
+    title: "Hello & My Week",
+    skills: ["Speaking","Listening"],
+    grammar: '"What day is it?" · "How do you spell...?"',
+    activities: 'Sing "What Day Is It?" and practise spelling classmates\' names with the alphabet song.',
+    tip: 'Open every lesson this term with the same "What day is it?" routine — by lesson 15, students should answer without prompting. Use name cards for the spelling drill so quieter students can point before they speak.'
+  },
+  {
+    id: 2, range: "3–4", part: 1, icon: "🏫",
+    title: "Classroom Action",
+    skills: ["Listening","Writing"],
+    grammar: 'Imperatives: "Stand up," "Don\'t shout"',
+    activities: 'Play "Guess the Command" (charades-style) and complete the "Grammar Check" written instructions.',
+    tip: 'Build a deck of imperative cards (both positive and negative forms) and rotate a "caller" each round — it keeps the negative form ("Don\'t...") from being forgotten next to the positive.'
+  },
+  {
+    id: 3, range: "5–6", part: 1, icon: "🦊",
+    title: "My Body & Face",
+    skills: ["Reading","Speaking"],
+    grammar: '"This is / These are..." · "I (don\'t) have..."',
+    activities: 'Read "The Red Fox," sing "My Body," and play "Funny Face" to practise facial features.',
+    tip: '"Funny Face" works well as a drawing-dictation pair activity: one student describes a face ("I have a big nose"), the other draws it — a natural check for "this/these" and possessives.'
+  },
+  {
+    id: 4, range: "7–8", part: 1, icon: "🧑‍🚒",
+    title: "Happy Helpers (Jobs)",
+    skills: ["Reading","Writing"],
+    grammar: '"He/She is / isn\'t..." · "They are / aren\'t..."',
+    activities: 'Read about firefighters and play "Professions Memory" to match jobs with tools and uniforms.',
+    tip: 'Extend "Professions Memory" by asking students to write one true and one false sentence about a job ("A firefighter is brave" / "A firefighter isn\'t lazy") for a partner to mark correct or incorrect.'
+  },
+  {
+    id: 5, range: "9–10", part: 1, icon: "🦁",
+    title: "In the Jungle",
+    skills: ["Grammar","Speaking"],
+    grammar: '"It / They (don\'t) have..." · Adjectives: big, small',
+    activities: 'Describe animals (e.g. "A lion has four legs") and play "Puzzle Talk" with animal picture pieces.',
+    tip: 'For "Puzzle Talk," hide one piece of each animal puzzle — students must use "It doesn\'t have..." to ask a partner for the missing piece, giving real purpose to the negative form.'
+  },
+  {
+    id: 6, range: "11–12", part: 1, icon: "📚",
+    title: "School & Hobbies",
+    skills: ["Listening","Reading"],
+    grammar: '"Do you like...?" · "My favourite class is..."',
+    activities: 'Read "Jimmy\'s Jar," sing "My Favourite Class," and spin the "Class Spinner" for quick-fire Q&A.',
+    tip: 'After "Jimmy\'s Jar," create a class tally chart of favourite subjects from the spinner game — it becomes a real reading text for the numbers/graphing review later in the term.'
+  },
+  {
+    id: 7, range: "13–14", part: 1, icon: "🗺️",
+    title: "Around the Town",
+    skills: ["Reading","Writing"],
+    grammar: 'Prepositions: "behind," "next to," "across from"',
+    activities: 'Read "The Purple Balloon" and design a town map for a partner treasure hunt.',
+    tip: 'Pair students for the treasure hunt: Student A hides the "treasure" on their map and gives directions using prepositions; Student B marks the matching spot on a blank map — a built-in listening check.'
+  },
+  {
+    id: 8, range: "15", part: 1, icon: "☀️",
+    title: "Weather & Seasons",
+    skills: ["Speaking","Listening"],
+    grammar: '"What\'s the weather like?" · "Is it snowy in...?"',
+    activities: 'Read "A Snowy Day" and play the "Four Seasons" board game to round off Part 1.',
+    tip: 'Use this lesson as a light review checkpoint — the board game\'s "ask a friend" squares can recycle questions from earlier units (jobs, hobbies, body) alongside the new weather language.'
+  },
+  {
+    id: 9, range: "16–17", part: 2, icon: "👨‍👩‍👧‍👦",
+    title: "Numbers & Family",
+    skills: ["Writing","Speaking"],
+    grammar: 'Numbers 10–100 · "How old is he/she?"',
+    activities: 'Create a "Family Age Line" and solve "Ricky\'s Riddle" about relatives\' ages.',
+    tip: 'The "Family Age Line" doubles as a number-ordering activity — once family members are placed by age, students write the comparison sentences ("My dad is older than my mum") as a stretch task.'
+  },
+  {
+    id: 10, range: "18–19", part: 2, icon: "🎂",
+    title: "Months & Dates",
+    skills: ["Listening","Reading"],
+    grammar: 'Ordinal numbers (1st–31st) · "When\'s your birthday?"',
+    activities: 'Sing the "Birthday Song" and build a class "Birthday Calendar."',
+    tip: 'Keep the "Birthday Calendar" on display all year — it gives a genuine reason to revisit ordinal numbers and the "When\'s your birthday?" question every time someone\'s special day approaches.'
+  },
+  {
+    id: 11, range: "20–21", part: 2, icon: "⏰",
+    title: "Daily Routines",
+    skills: ["Speaking","Writing"],
+    grammar: 'Telling time (o\'clock / :30) · "What time do you...?"',
+    activities: 'Read "Summer in Alaska" and design a "Daily Activities Poster."',
+    tip: '"Summer in Alaska" is a great hook for discussing unusual daylight hours — ask students to compare a routine in Alaska with their own using "I/They get up at..." before starting the poster.'
+  },
+  {
+    id: 12, range: "22–23", part: 2, icon: "⚽",
+    title: "Sports & Home",
+    skills: ["Reading","Grammar"],
+    grammar: 'Present Continuous: "I\'m (not) playing..."',
+    activities: 'Sing "Let\'s Play!" and match home activities to "Shutterbugs" photos.',
+    tip: 'Turn the "Shutterbugs" matching into a mingle activity: each student mimes an action from a photo card while classmates guess using "Are you...ing?" — full sentence, full movement, full fun.'
+  },
+  {
+    id: 13, range: "24–25", part: 2, icon: "🌳",
+    title: "Park & Chores",
+    skills: ["Listening","Speaking"],
+    grammar: '"What are you / he / she doing?"',
+    activities: 'Sing "In the Park" and build a "Weekly Activities Calendar" of chores.',
+    tip: 'Once the "Weekly Activities Calendar" is filled in, run a quick listening loop where you call out a day and a student must answer "What is [name] doing on [day]?" using the calendar.'
+  },
+  {
+    id: 14, range: "26–27", part: 2, icon: "🏖️",
+    title: "Clothes & Beach",
+    skills: ["Reading","Writing"],
+    grammar: '"What are you wearing?" · "Is she swimming?"',
+    activities: 'Answer "Grammar Snapshots" questions about beach activities and clothing.',
+    tip: 'Bring in (or project) a few beach photos beyond the textbook\'s "Grammar Snapshots" so students practise forming yes/no questions ("Is he wearing...?") on unseen images, not just memorised ones.'
+  },
+  {
+    id: 15, range: "28–29", part: 2, icon: "🎉",
+    title: "Party Time!",
+    skills: ["Speaking","Listening"],
+    grammar: 'Plural Continuous: "Are they eating cake?"',
+    activities: 'Read "New Friends," sing "There\'s a Party!", and build a "Party Jobs Chart."',
+    tip: 'The "Party Jobs Chart" works well as a freeze-frame game: groups act out their assigned party job while the class asks "Are they...?" questions to guess which job is being mimed.'
+  },
+  {
+    id: 16, range: "30", part: 2, icon: "💪",
+    title: "My Abilities",
+    skills: ["Reading","Speaking"],
+    grammar: 'Modals: "I can / can\'t..."',
+    activities: 'Read "Amazing Animals" and create a class "Abilities Chart" to close the year.',
+    tip: 'Use the "Abilities Chart" as a celebratory bookend: alongside animal abilities from the reading, add a row for what each student couldn\'t do at the start of the year and can do now in English.'
+  }
+];
+
+const STORAGE_KEY = "english-trail-progress-v1";
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+function saveProgress(progress){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){}
+}
+
+let progress = loadProgress();
+let activeSkill = "All";
+
+function renderTrail(){
+  const trail = document.getElementById('trail');
+  trail.innerHTML = '';
+  LESSONS.forEach((lesson, idx) => {
+    if(idx > 0){
+      const connector = document.createElement('div');
+      connector.className = 'trail-connector' + (progress[LESSONS[idx-1].id] ? ' filled' : '');
+      trail.appendChild(connector);
+    }
+    const stone = document.createElement('button');
+    stone.className = 'stone part' + lesson.part + (progress[lesson.id] ? ' done' : '');
+    stone.setAttribute('aria-label', `Lesson ${lesson.range}: ${lesson.title}`);
+    stone.dataset.id = lesson.id;
+    stone.innerHTML = `${lesson.icon}<span class="num">${lesson.range}</span>`;
+    if(activeSkill !== 'All' && !lesson.skills.includes(activeSkill)){
+      stone.classList.add('dimmed');
+    }
+    stone.addEventListener('click', () => {
+      const card = document.getElementById('card-' + lesson.id);
+      if(card){ card.scrollIntoView({behavior:'smooth', block:'center'}); }
+    });
+    trail.appendChild(stone);
+  });
+}
+
+function renderCards(){
+  const p1 = document.getElementById('part1-cards');
+  const p2 = document.getElementById('part2-cards');
+  p1.innerHTML = '';
+  p2.innerHTML = '';
+
+  LESSONS.forEach(lesson => {
+    const card = document.createElement('article');
+    card.className = 'card' + (progress[lesson.id] ? ' done' : '');
+    card.id = 'card-' + lesson.id;
+
+    const matches = activeSkill === 'All' || lesson.skills.includes(activeSkill);
+    if(!matches){ card.classList.add('hidden'); }
+
+    const bgClass = lesson.part === 1 ? 'part1-bg' : 'part2-bg';
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-icon ${bgClass}">${lesson.icon}</div>
+        <div class="card-title-wrap">
+          <div class="card-lesson">Lesson ${lesson.range}</div>
+          <h3 class="card-title">${lesson.title}</h3>
+          <div class="card-skills">
+            ${lesson.skills.map(s => `<span class="skill-pill">${s}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="field-label">Grammar focus</div>
+          <div class="grammar-box">${lesson.grammar}</div>
+        </div>
+        <div>
+          <div class="field-label">Activities &amp; sources</div>
+          <div class="field-value">${lesson.activities}</div>
+        </div>
+        <button class="toggle-tip" type="button" aria-expanded="false">
+          <span class="arrow">▶</span> Teaching tip
+        </button>
+        <div class="tip-box"><strong>Tip:</strong> ${lesson.tip}</div>
+      </div>
+      <div class="card-footer">
+        <label>
+          <input type="checkbox" ${progress[lesson.id] ? 'checked' : ''} data-id="${lesson.id}">
+          <span class="checkbox-text-default">Mark this lesson as taught</span>
+          <span class="checkbox-text-done">Taught 🎉</span>
+        </label>
+      </div>
+    `;
+
+    const toggle = card.querySelector('.toggle-tip');
+    const tip = card.querySelector('.tip-box');
+    toggle.addEventListener('click', () => {
+      const isOpen = tip.classList.toggle('show');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    const checkbox = card.querySelector('input[type="checkbox"]');
+    checkbox.addEventListener('change', (e) => {
+      progress[lesson.id] = e.target.checked;
+      saveProgress(progress);
+      card.classList.toggle('done', e.target.checked);
+      renderTrail();
+      updateProgressBar();
+    });
+
+    (lesson.part === 1 ? p1 : p2).appendChild(card);
+  });
+}
+
+function updateProgressBar(){
+  const total = LESSONS.length;
+  const done = LESSONS.filter(l => progress[l.id]).length;
+  document.getElementById('progress-stat').innerHTML = `${done}<small>of ${total} blocks taught</small>`;
+  document.getElementById('progress-fill').style.width = (done / total * 100) + '%';
+}
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeSkill = chip.dataset.skill;
+    renderCards();
+    renderTrail();
+  });
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if(confirm('Clear all progress checkmarks? This cannot be undone.')){
+    progress = {};
+    saveProgress(progress);
+    renderCards();
+    renderTrail();
+    updateProgressBar();
+  }
+});
+
+renderTrail();
+renderCards();
+updateProgressBar();
+</script>
+
+</body>
+</html>
